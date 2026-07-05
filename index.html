@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>764ONE Listing Intelligence System v3.0.1</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root{--bg:#f7f4ef;--panel:#fff;--ink:#231f2e;--muted:#726b78;--line:#ded8cf;--accent:#201a31;--accent2:#6c4f2f;--soft:#eee8df;--red:#9f2424;--yellow:#8b6b00;--green:#176b3a;--blue:#234f9f}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:var(--accent);color:#fff;padding:22px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-size:22px;font-weight:900;margin-bottom:4px}.tag{color:#d7d1df;font-size:12px;margin-bottom:24px}.nav button{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:transparent;color:white;font-weight:800;cursor:pointer}.nav button.active,.nav button:hover{background:#fff;color:var(--accent)}.main{padding:22px 28px;overflow:auto}.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:10px 12px;font-weight:800;cursor:pointer}button.secondary{background:#fff;color:var(--accent)}button.danger{background:var(--red);border-color:var(--red)}.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-3{grid-column:span 3}.kpi{font-size:34px;font-weight:900}.muted{color:var(--muted)}h1,h2,h3{margin:0 0 12px}label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;color:var(--ink);font-size:14px}textarea{min-height:80px;resize:vertical}.field{margin-bottom:12px}.pill{display:inline-block;border-radius:999px;padding:6px 10px;font-weight:800;background:var(--soft);font-size:12px}.pill.red{background:#f4dddd;color:var(--red)}.pill.yellow{background:#f7edc8;color:var(--yellow)}.pill.green{background:#dff1e5;color:var(--green)}.pill.blue{background:#dce8ff;color:var(--blue)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;color:var(--muted)}.listing-list button{width:100%;background:#fff;color:var(--accent);border:1px solid var(--line);margin:6px 0;text-align:left}.listing-list button.active{background:var(--accent);color:#fff}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--accent);border:1px solid var(--line)}.tabs button.active{background:var(--accent);color:#fff}.tab{display:none}.tab.active{display:block}.scorebig{font-size:54px;font-weight:900}.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.lane{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:260px}.task{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fafafa}.mini{font-size:12px}.help{border:none;border-radius:999px;padding:2px 7px;background:var(--soft);color:var(--ink);font-size:12px}.advisor{border-left:5px solid var(--accent2)}.bar{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);width:0}.print-only{display:none}@media(max-width:1000px){.app{grid-template-columns:1fr}.side{position:relative;height:auto}.span-8,.span-6,.span-4,.span-3{grid-column:span 12}.kanban{grid-template-columns:1fr}.main{padding:18px}}@media print{.side,.topbar,.tabs,.no-print{display:none}.app{display:block}.screen,.tab{display:block}.card{break-inside:avoid;box-shadow:none}.print-only{display:block}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">764ONE™ LIS</div><div class="tag">Listing Intelligence System v3.0.1<br>Wear Your Origin™</div>
+  <div class="nav">
+    <button class="active" data-screen="dashboard">🏠 Dashboard</button>
+    <button data-screen="workspace">📄 Listing Workspace</button>
+    <button data-screen="actions">🎯 Action Center</button>
+    <button data-screen="experiments">🧪 Experiments</button>
+    <button data-screen="analytics">📈 Analytics</button>
+    <button data-screen="knowledge">📚 Knowledge Base</button>
+  </div>
+</aside>
+<main class="main">
+  <div class="topbar no-print">
+    <div><h1 id="pageTitle">Dashboard</h1><div class="muted">Standalone browser-based Etsy optimization workspace</div></div>
+    <div class="actions">
+      <button onclick="saveLocal()">Save</button><button class="secondary" onclick="loadLocal()">Load</button><button class="secondary" onclick="addListing()">Add Listing</button><button class="secondary" onclick="duplicateListing()">Duplicate</button><button class="secondary" onclick="exportCSV()">CSV</button><button class="secondary" onclick="exportJSON()">JSON</button><button class="secondary" onclick="exportWord()">Word</button><button class="secondary" onclick="exportPDF()">PDF</button><button class="danger" onclick="deleteListing()">Delete</button>
+    </div>
+  </div>
+
+  <section id="dashboard" class="screen active">
+    <div class="grid">
+      <div class="card span-3"><div class="muted">Listings</div><div class="kpi" id="kpiListings">0</div></div>
+      <div class="card span-3"><div class="muted">Avg Health</div><div class="kpi" id="kpiHealth">0</div></div>
+      <div class="card span-3"><div class="muted">Needs Attention</div><div class="kpi" id="kpiAttention">0</div></div>
+      <div class="card span-3"><div class="muted">Open Actions</div><div class="kpi" id="kpiActions">0</div></div>
+      <div class="card span-8 advisor"><h2>AI Advisor Summary</h2><div id="advisorSummary"></div></div>
+      <div class="card span-4"><h2>Shop Health</h2><div class="scorebig" id="shopHealth">0</div><div class="bar"><span id="shopHealthBar"></span></div><p class="muted">Calculated from listing health scores.</p></div>
+      <div class="card span-6"><h2>Open Action Items</h2><div id="actionItemsChart"></div></div>
+      <div class="card span-6"><h2>Score Distribution</h2><div id="scoreDistChart"></div></div>
+      <div class="card span-12"><h2>Listing Leaderboard</h2><table><thead><tr><th>Listing</th><th>Health</th><th>CTR</th><th>Orders</th><th>Status</th><th>Current Priority</th></tr></thead><tbody id="leaderboard"></tbody></table></div>
+      <div class="card span-12"><h2>Top Optimization Priorities</h2><table><thead><tr><th>Listing</th><th>Severity</th><th>Root Cause</th><th>Recommended Action</th><th>Status</th></tr></thead><tbody id="topPriorities"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="workspace" class="screen">
+    <div class="grid">
+      <div class="card span-3"><h2>Listings</h2><div class="listing-list" id="listingList"></div><button class="secondary" onclick="addListing()">+ Add Listing</button></div>
+      <div class="card span-9">
+        <div class="tabs">
+          <button class="active" data-tab="overview">Overview</button><button data-tab="performance">Performance</button><button data-tab="content">Content</button><button data-tab="optimization">Optimization</button><button data-tab="history">History</button>
+        </div>
+        <div id="overview" class="tab active">
+          <div class="grid">
+            <div class="span-8"><h2 id="currentName">Listing</h2><div class="grid">
+              <div class="field span-6"><label>Listing Name</label><input data-f="name"></div><div class="field span-6"><label>Collection</label><input data-f="collection"></div><div class="field span-4"><label>Status</label><select data-f="status"><option>Active</option><option>Under Observation</option><option>Under Optimization</option><option>Paused</option><option>Draft</option></select></div><div class="field span-4"><label>Current Priority</label><input data-f="priority"></div><div class="field span-4"><label>Next Review Date</label><input type="date" data-f="nextReview"></div><div class="field span-4"><label>Price</label><input data-f="price"></div><div class="field span-4"><label>Discount</label><input data-f="discount"></div><div class="field span-4"><label>Etsy URL</label><input data-f="url"></div><div class="field span-12"><label>Analyst Summary</label><textarea data-f="summary"></textarea></div>
+            </div></div>
+            <div class="span-4"><div class="card"><h3>Health Score</h3><div class="scorebig" id="listingScore">0</div><div id="listingHealthLabel" class="pill">Not scored</div><br><br><div class="bar"><span id="listingScoreBar"></span></div><div id="scoreBreakdown" style="margin-top:14px"></div></div></div>
+          </div>
+        </div>
+        <div id="performance" class="tab"><h2>Performance Metrics</h2><div class="grid">
+          <div class="field span-3"><label>Impressions / Views</label><input type="number" data-f="impressions"></div><div class="field span-3"><label>Clicks</label><input type="number" data-f="clicks"></div><div class="field span-3"><label>Spend</label><input type="number" step="0.01" data-f="spend"></div><div class="field span-3"><label>Orders</label><input type="number" data-f="orders"></div><div class="field span-3"><label>Revenue</label><input type="number" step="0.01" data-f="revenue"></div><div class="field span-3"><label>Favorites</label><input type="number" data-f="favorites"></div><div class="field span-3"><label>CTR</label><input data-calc="ctr" readonly></div><div class="field span-3"><label>CPC</label><input data-calc="cpc" readonly></div><div class="field span-3"><label>Conversion Rate</label><input data-calc="conversion" readonly></div><div class="field span-3"><label>ROAS</label><input data-calc="roas" readonly></div><div class="field span-6"><label>Performance Notes</label><textarea data-f="perfNotes"></textarea></div><div class="field span-6"><label>Data Confidence</label><select data-f="confidence"><option>Low - early data</option><option>Medium - directional data</option><option>High - enough data to act</option></select></div>
+        </div></div>
+        <div id="content" class="tab"><h2>Content Audit Cards</h2><div id="contentCards" class="grid"></div></div>
+        <div id="optimization" class="tab"><h2>Root Cause & Optimization Planner</h2><p class="muted">Each row should connect one issue to evidence and one recommended fix. This replaces the old bottleneck checklist and priority matrix.</p><table><thead><tr><th>Severity</th><th>Root Cause</th><th>Evidence</th><th>Recommendation</th><th>Impact</th><th>Effort</th><th>Status</th></tr></thead><tbody id="plannerRows"></tbody></table><button class="secondary" onclick="addPlannerRow()">+ Add Issue</button></div>
+        <div id="history" class="tab"><h2>Review History & Change Log</h2><table><thead><tr><th>Date</th><th>Snapshot / Change</th><th>Before</th><th>After / Result</th></tr></thead><tbody id="historyRows"></tbody></table><button class="secondary" onclick="addHistoryRow()">+ Add History Row</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="actions" class="screen"><div class="kanban" id="kanban"></div></section>
+  <section id="experiments" class="screen"><div class="card"><h2>Experiment Tracker</h2><table><thead><tr><th>Listing</th><th>Experiment</th><th>Hypothesis</th><th>Start</th><th>Review Date</th><th>Status</th><th>Result</th></tr></thead><tbody id="experimentRows"></tbody></table><button class="secondary" onclick="addExperimentRow()">+ Add Experiment</button></div></section>
+  <section id="analytics" class="screen"><div class="grid"><div class="card span-6"><h2>CTR by Listing</h2><table><thead><tr><th>Listing</th><th>CTR</th><th>Clicks</th><th>Impressions</th></tr></thead><tbody id="ctrTable"></tbody></table></div><div class="card span-6"><h2>Health Distribution</h2><table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody id="healthDist"></tbody></table></div></div></section>
+  <section id="knowledge" class="screen"><div class="card"><h2>Knowledge Base</h2><input id="kbSearch" placeholder="Search CTR, SEO, pricing, trust, thumbnail..." oninput="renderKB()"><div id="kbResults"></div></div></section>
+</main>
+</div>
+<script>
+const contentCategories=['Hero Image','Mockups','Title','SEO','Description','Trust','Pricing','Brand Alignment'];
+let data={listings:[blankListing('One People, One Spirit')],current:0,experiments:[]};
+function blankListing(name='New Listing'){return {name,collection:'',status:'Under Observation',priority:'',nextReview:'',price:'',discount:'',url:'',summary:'',impressions:0,clicks:0,spend:0,orders:0,revenue:0,favorites:0,perfNotes:'',confidence:'Low - early data',content:Object.fromEntries(contentCategories.map(c=>[c,{score:0,evidence:'',recommendation:'',notes:''}])),planner:[],history:[]}}
+function cur(){return data.listings[data.current]}
+function sanitizeListing(l){
+  ['impressions','clicks','spend','orders','revenue','favorites'].forEach(k=>{ l[k]=Number(l[k])||0; });
+  contentCategories.forEach(c=>{ if(l.content && l.content[c]) l.content[c].score = Number(l.content[c].score)||0; });
+  l.planner = l.planner||[];
+  l.history = l.history||[];
+  return l;
+}
+function ctr(l){const imp=Number(l.impressions)||0, c=Number(l.clicks)||0; return imp>0 ? c/imp*100 : 0;}
+function cpc(l){const c=Number(l.clicks)||0, s=Number(l.spend)||0; return c>0 ? s/c : 0;}
+function conv(l){const c=Number(l.clicks)||0, o=Number(l.orders)||0; return c>0 ? o/c*100 : 0;}
+function roas(l){const s=Number(l.spend)||0, r=Number(l.revenue)||0; return s>0 ? r/s : 0;}
+
+/* ---------------------------------------------------------------
+   HEALTH SCORE — rebuilt to match the promised weighting table:
+   Performance 30% | Content (Hero/Mockups/Title/Description/Pricing) 20%
+   | SEO 15% | Trust 15% | Brand Alignment 10% | Optimization Progress 10%
+--------------------------------------------------------------- */
+const CONTENT_ONLY = ['Hero Image','Mockups','Title','Description','Pricing']; // the 20% bucket
+function catScore(l, cat){ return (Number(l.content?.[cat]?.score) || 0) / 5 * 100; } // 0-100
+
+function perfScore(l){
+  const imp = Number(l.impressions)||0, clicks = Number(l.clicks)||0;
+  // Insufficient data isn't the seller's fault — hold at a neutral midpoint instead of punishing it.
+  if(imp < 100) return 50;
+  const ctrScore = Math.min(100, ctr(l)/3*100); // 3% CTR = 100 (matches ">3% excellent" benchmark)
+  const convScore = clicks < 15 ? 50 : Math.min(100, conv(l)/5*100); // 5% conversion = 100
+  return ctrScore*0.6 + convScore*0.4;
+}
+function contentBucketScore(l){
+  const vals = CONTENT_ONLY.map(c=>catScore(l,c));
+  return vals.reduce((a,b)=>a+b,0)/vals.length;
+}
+function optimizationScore(l){
+  const total = (l.planner||[]).length;
+  if(total===0) return 100; // no known open issues = nothing dragging optimization down
+  const done = l.planner.filter(r=>r.status==='Done').length;
+  return done/total*100;
+}
+function healthBreakdown(l){
+  return {
+    performance:   { weight:30, score: perfScore(l) },
+    content:       { weight:20, score: contentBucketScore(l) },
+    seo:           { weight:15, score: catScore(l,'SEO') },
+    trust:         { weight:15, score: catScore(l,'Trust') },
+    brand:         { weight:10, score: catScore(l,'Brand Alignment') },
+    optimization:  { weight:10, score: optimizationScore(l) }
+  };
+}
+function hasAnyData(l){
+  const anyContent = contentCategories.some(c=>Number(l.content?.[c]?.score)>0);
+  const anyMetrics = Number(l.impressions)>0 || Number(l.clicks)>0 || Number(l.orders)>0 || Number(l.spend)>0;
+  return anyContent || anyMetrics || (l.planner||[]).length>0;
+}
+function health(l){
+  const b = healthBreakdown(l);
+  const total = Object.values(b).reduce((sum,part)=>sum + part.score*(part.weight/100), 0);
+  return Math.round(Math.min(100, total));
+}
+function healthLabel(score, any){ if(any===false) return ['Not scored','']; if(score>=90)return ['Excellent','green']; if(score>=80)return ['Strong','green']; if(score>=70)return ['Good','blue']; if(score>=60)return ['Needs Improvement','yellow']; return ['High Priority','red']; }
+
+/* ---------------------------------------------------------------
+   BAR CHART — dependency-free snapshot chart renderer.
+   dataObj: {label: count}. colorMap: {label: css color}.
+--------------------------------------------------------------- */
+function renderBarChart(containerId, dataObj, colorMap){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  const max = Math.max(1, ...Object.values(dataObj));
+  el.innerHTML = Object.entries(dataObj).map(([label,val])=>{
+    const pct = Math.round(val/max*100);
+    const color = (colorMap && colorMap[label]) || 'var(--accent)';
+    return `<div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px"><span>${label}</span><span><b>${val}</b></span></div>
+      <div class="bar" style="height:16px"><span style="width:${pct}%;background:${color}"></span></div>
+    </div>`;
+  }).join('');
+}
+function render(){renderListings();bindFields();renderContentCards();renderPlanner();renderHistory();renderDashboard();renderKanban();renderExperiments();renderAnalytics();renderKB();}
+function bindFields(){let l=cur();document.querySelectorAll('[data-f]').forEach(el=>{let k=el.dataset.f;el.value=l[k]??'';el.oninput=()=>{l[k]= el.type==='number' ? (el.value===''?0:parseFloat(el.value)) : el.value;renderComputed();renderDashboard();renderListings();};el.onchange=el.oninput});document.getElementById('currentName').textContent=l.name||'Listing';renderComputed();}
+function renderComputed(){let l=cur();let set=(q,v)=>{let e=document.querySelector(q);if(e)e.value=v};set('[data-calc="ctr"]',ctr(l).toFixed(2)+'%');set('[data-calc="cpc"]',Number(l.clicks)>0?'$'+cpc(l).toFixed(2):'');set('[data-calc="conversion"]',conv(l).toFixed(2)+'%');set('[data-calc="roas"]',roas(l).toFixed(2));let score=health(l), any=hasAnyData(l), [label,cls]=healthLabel(score,any);document.getElementById('listingScore').textContent=any?score:'—';let pill=document.getElementById('listingHealthLabel');pill.textContent=label;pill.className='pill '+cls;document.getElementById('listingScoreBar').style.width=(any?score:0)+'%';renderScoreBreakdown(l,any);}
+function renderScoreBreakdown(l,any){
+  let box=document.getElementById('scoreBreakdown'); if(!box) return;
+  if(!any){ box.innerHTML='<p class="muted mini">No data entered yet — add performance metrics or content ratings to generate a score.</p>'; return; }
+  const b=healthBreakdown(l);
+  const rows=[['Performance','performance'],['Content (Hero/Mockups/Title/Desc/Pricing)','content'],['SEO','seo'],['Trust','trust'],['Brand Alignment','brand'],['Optimization Progress','optimization']];
+  box.innerHTML='<table>'+rows.map(([label,key])=>{const part=b[key];const contribution=(part.score*(part.weight/100)).toFixed(1);return `<tr><td class="mini">${label}</td><td class="mini">${part.weight}%</td><td class="mini">${Math.round(part.score)}/100</td><td class="mini"><b>${contribution}</b> pts</td></tr>`}).join('')+'</table>';
+}
+function renderListings(){let box=document.getElementById('listingList');box.innerHTML='';data.listings.forEach((l,i)=>{let b=document.createElement('button');b.className=i===data.current?'active':'';const any=hasAnyData(l);b.innerHTML=`<b>${l.name||'Untitled'}</b><br><span class="mini">Score: ${any?health(l):'—'}</span>`;b.onclick=()=>{data.current=i;render()};box.appendChild(b)})}
+function renderContentCards(){let box=document.getElementById('contentCards');box.innerHTML='';let l=cur();contentCategories.forEach(cat=>{let o=l.content[cat];box.insertAdjacentHTML('beforeend',`<div class="card span-6"><h3>${cat}</h3><div class="field"><label>Score 1-5</label><select data-content="${cat}" data-key="score"><option value="0">Not scored</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div class="field"><label>Evidence</label><textarea data-content="${cat}" data-key="evidence"></textarea></div><div class="field"><label>Recommendation</label><textarea data-content="${cat}" data-key="recommendation"></textarea></div><div class="field"><label>Notes</label><textarea data-content="${cat}" data-key="notes"></textarea></div></div>`)});document.querySelectorAll('[data-content]').forEach(el=>{let cat=el.dataset.content,key=el.dataset.key;el.value=l.content[cat][key]??'';el.oninput=()=>{l.content[cat][key]= key==='score' ? (parseInt(el.value)||0) : el.value;renderComputed();renderDashboard();renderListings()};el.onchange=el.oninput})}
+function renderPlanner(){let tb=document.getElementById('plannerRows');tb.innerHTML='';cur().planner.forEach((r,i)=>tb.insertAdjacentHTML('beforeend',plannerHTML(r,i)));bindPlanner()}
+function plannerHTML(r,i){return `<tr><td><select data-plan="${i}" data-key="severity"><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></td><td><textarea data-plan="${i}" data-key="root"></textarea></td><td><textarea data-plan="${i}" data-key="evidence"></textarea></td><td><textarea data-plan="${i}" data-key="recommendation"></textarea></td><td><select data-plan="${i}" data-key="impact"><option>High</option><option>Medium</option><option>Low</option></select></td><td><select data-plan="${i}" data-key="effort"><option>Low</option><option>Medium</option><option>High</option></select></td><td><select data-plan="${i}" data-key="status"><option>To Do</option><option>Doing</option><option>Waiting</option><option>Done</option></select><br><button class="danger mini" onclick="removePlannerRow(${i})">Remove</button></td></tr>`}
+function bindPlanner(){document.querySelectorAll('[data-plan]').forEach(el=>{let i=+el.dataset.plan,k=el.dataset.key;el.value=cur().planner[i][k]||el.value;el.oninput=()=>{cur().planner[i][k]=el.value;renderDashboard();renderKanban()};el.onchange=el.oninput})}
+function addPlannerRow(){cur().planner.push({severity:'High',root:'',evidence:'',recommendation:'',impact:'High',effort:'Medium',status:'To Do'});renderPlanner();renderDashboard();renderKanban()}
+function removePlannerRow(i){cur().planner.splice(i,1);renderPlanner();renderDashboard();renderKanban()}
+function renderHistory(){let tb=document.getElementById('historyRows');tb.innerHTML='';cur().history.forEach((r,i)=>tb.insertAdjacentHTML('beforeend',`<tr><td><input data-hist="${i}" data-key="date" type="date"></td><td><textarea data-hist="${i}" data-key="change"></textarea></td><td><textarea data-hist="${i}" data-key="before"></textarea></td><td><textarea data-hist="${i}" data-key="after"></textarea></td></tr>`));document.querySelectorAll('[data-hist]').forEach(el=>{let i=+el.dataset.hist,k=el.dataset.key;el.value=cur().history[i][k]||'';el.oninput=()=>cur().history[i][k]=el.value})}
+function addHistoryRow(){cur().history.push({date:'',change:'',before:'',after:''});renderHistory()}
+function renderDashboard(){let scored=data.listings.filter(hasAnyData);let scores=scored.map(health);let avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;document.getElementById('kpiListings').textContent=data.listings.length;document.getElementById('kpiHealth').textContent=avg;document.getElementById('shopHealth').textContent=avg;document.getElementById('shopHealthBar').style.width=avg+'%';document.getElementById('kpiAttention').textContent=scores.filter(s=>s<70).length;document.getElementById('kpiActions').textContent=data.listings.flatMap(l=>l.planner).filter(r=>r.status!=='Done').length;let rows=[...data.listings].sort((a,b)=>health(b)-health(a)).map(l=>{const any=hasAnyData(l);let [lab,cls]=healthLabel(health(l),any);return `<tr><td>${l.name}</td><td>${any?health(l):'—'}</td><td>${ctr(l).toFixed(2)}%</td><td>${l.orders||0}</td><td><span class="pill ${cls}">${lab}</span></td><td>${l.priority||''}</td></tr>`}).join('');document.getElementById('leaderboard').innerHTML=rows;let issues=[];data.listings.forEach(l=>l.planner.forEach(r=>{if(r.status!=='Done')issues.push({listing:l.name,...r})}));const order={Critical:0,High:1,Medium:2,Low:3};issues.sort((a,b)=>(order[a.severity]??9)-(order[b.severity]??9));document.getElementById('topPriorities').innerHTML=issues.slice(0,8).map(r=>`<tr><td>${r.listing}</td><td>${r.severity}</td><td>${r.root}</td><td>${r.recommendation}</td><td>${r.status}</td></tr>`).join('')||'<tr><td colspan="5">No open issues yet.</td></tr>';advisor();
+  // Open Action Items chart — snapshot of planner rows by status, across all listings
+  const laneOrder=['To Do','Doing','Waiting','Done'];
+  const laneCounts=Object.fromEntries(laneOrder.map(s=>[s,0]));
+  data.listings.forEach(l=>l.planner.forEach(r=>{ if(laneCounts[r.status]!==undefined) laneCounts[r.status]++; }));
+  renderBarChart('actionItemsChart', laneCounts, {'To Do':'var(--muted)','Doing':'var(--blue)','Waiting':'var(--yellow)','Done':'var(--green)'});
+  // Score Distribution chart — snapshot of current health tiers across all listings
+  const scoreDist={'Excellent/Strong':0,'Good':0,'Needs Improvement':0,'High Priority':0,'Not scored':0};
+  data.listings.forEach(l=>{ if(!hasAnyData(l)){scoreDist['Not scored']++; return;} const s=health(l); if(s>=80)scoreDist['Excellent/Strong']++; else if(s>=70)scoreDist['Good']++; else if(s>=60)scoreDist['Needs Improvement']++; else scoreDist['High Priority']++; });
+  renderBarChart('scoreDistChart', scoreDist, {'Excellent/Strong':'var(--green)','Good':'var(--blue)','Needs Improvement':'var(--yellow)','High Priority':'var(--red)','Not scored':'var(--muted)'});
+}
+/* ---------------------------------------------------------------
+   AI ADVISOR — declarative rule table instead of hardcoded ifs.
+   Add new recommendations here without touching the render logic.
+--------------------------------------------------------------- */
+const ADVISOR_RULES = [
+  { id:'low-ctr', confidence:'High',
+    test:(l)=> l.impressions>=500 && ctr(l)<1,
+    message:(l)=>`<b>${l.name}</b>: CTR is below 1% with meaningful impressions (${l.impressions}). Review hero image and title.` },
+  { id:'no-sales', confidence:'High',
+    test:(l)=> l.clicks>=25 && l.orders===0,
+    message:(l)=>`<b>${l.name}</b>: ${l.clicks} clicks with no sales. Begin conversion/trust audit before increasing budget.` },
+  { id:'strong-ctr', confidence:'Medium',
+    test:(l)=> ctr(l)>=2,
+    message:(l)=>`<b>${l.name}</b>: Strong CTR (${ctr(l).toFixed(1)}%). Keep observing and look for related design themes.` },
+  { id:'low-trust', confidence:'Medium',
+    test:(l)=> l.clicks>=15 && Number(l.content?.['Trust']?.score||0)>0 && Number(l.content['Trust'].score)<=2,
+    message:(l)=>`<b>${l.name}</b>: Trust score is low (${l.content['Trust'].score}/5) with real traffic already arriving. Buyer hesitation may be capping conversion.` },
+  { id:'stale-review', confidence:'Low',
+    test:(l)=> l.nextReview && new Date(l.nextReview) < new Date(),
+    message:(l)=>`<b>${l.name}</b>: Next Review date has passed. Revisit this listing's status and priority.` },
+  { id:'experiment-overdue', confidence:'Medium',
+    test:(l)=> data.experiments.some(e=> e.listing===l.name && e.status==='Running' && e.review && new Date(e.review) < new Date()),
+    message:(l)=>{ const e=data.experiments.find(x=>x.listing===l.name && x.status==='Running' && x.review && new Date(x.review)<new Date()); return `<b>${l.name}</b>: Experiment "${e.name||'Untitled'}" is past its review date (was due ${e.review}). Check results before starting anything new.`; } }
+];
+function advisor(){
+  let msgs=[];
+  data.listings.forEach(l=>{
+    ADVISOR_RULES.forEach(rule=>{
+      if(rule.test(l)) msgs.push(`<li>${rule.message(l)} <span class="mini muted">(Confidence: ${rule.confidence})</span></li>`);
+    });
+  });
+  document.getElementById('advisorSummary').innerHTML = msgs.length ? `<ul>${msgs.join('')}</ul>` : '<p>No major alerts yet. Add listing metrics and planner issues to generate recommendations.</p>';
+}
+function renderKanban(){let lanes=['To Do','Doing','Waiting','Done'];let box=document.getElementById('kanban');box.innerHTML='';lanes.forEach(lane=>{let html=`<div class="lane"><h2>${lane}</h2>`;data.listings.forEach(l=>l.planner.filter(r=>r.status===lane).forEach(r=>html+=`<div class="task"><b>${r.recommendation||r.root||'Untitled task'}</b><br><span class="mini">${l.name} • ${r.severity} • Impact: ${r.impact}</span></div>`));html+='</div>';box.insertAdjacentHTML('beforeend',html)})}
+function renderExperiments(){let tb=document.getElementById('experimentRows');tb.innerHTML='';data.experiments.forEach((r,i)=>tb.insertAdjacentHTML('beforeend',`<tr><td><input data-exp="${i}" data-key="listing"></td><td><input data-exp="${i}" data-key="name"></td><td><textarea data-exp="${i}" data-key="hypothesis"></textarea></td><td><input data-exp="${i}" data-key="start" type="date"></td><td><input data-exp="${i}" data-key="review" type="date"></td><td><select data-exp="${i}" data-key="status"><option>Planned</option><option>Running</option><option>Completed</option><option>Stopped</option></select></td><td><textarea data-exp="${i}" data-key="result"></textarea></td></tr>`));document.querySelectorAll('[data-exp]').forEach(el=>{let i=+el.dataset.exp,k=el.dataset.key;el.value=data.experiments[i][k]||'';el.oninput=()=>data.experiments[i][k]=el.value;el.onchange=el.oninput})}
+function addExperimentRow(){data.experiments.push({listing:cur().name,name:'',hypothesis:'',start:'',review:'',status:'Planned',result:''});renderExperiments()}
+function renderAnalytics(){document.getElementById('ctrTable').innerHTML=data.listings.map(l=>`<tr><td>${l.name}</td><td>${ctr(l).toFixed(2)}%</td><td>${l.clicks||0}</td><td>${l.impressions||0}</td></tr>`).join('');let dist={'Excellent/Strong':0,'Good':0,'Needs Improvement':0,'High Priority':0,'Not scored':0};data.listings.forEach(l=>{if(!hasAnyData(l)){dist['Not scored']++;return;}let s=health(l);if(s>=80)dist['Excellent/Strong']++;else if(s>=70)dist['Good']++;else if(s>=60)dist['Needs Improvement']++;else dist['High Priority']++});document.getElementById('healthDist').innerHTML=Object.entries(dist).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}
+const kb={CTR:'Click-through rate. Measures clicks divided by impressions. Below 1% is weak, 1–2% average, 2–3% good, above 3% strong.',SEO:'Search optimization includes titles, tags, categories, attributes, and keyword intent.',Pricing:'Pricing should balance perceived value, margins, discounts, ads, and trust. Do not diagnose price as the issue without evidence.',Thumbnail:'The first image affects whether shoppers click. It must communicate the design quickly at small size.',Trust:'New shops need strong policies, About section, FAQs, shipping clarity, and professional presentation to reduce buyer hesitation.',Conversion:'Conversion rate measures orders divided by clicks or visits. No sales after 25+ clicks deserves a deeper CRO audit.',Brand:'764ONE should be evaluated as a Filipino cultural identity brand, not a generic POD shirt store.'};
+function renderKB(){let q=(document.getElementById('kbSearch')?.value||'').toLowerCase();let rows=Object.entries(kb).filter(([k,v])=>(k+v).toLowerCase().includes(q)).map(([k,v])=>`<div class="card" style="margin-top:12px"><h3>${k}</h3><p>${v}</p></div>`).join('');let e=document.getElementById('kbResults');if(e)e.innerHTML=rows||'<p>No match.</p>'}
+function addListing(){data.listings.push(blankListing('New Listing'));data.current=data.listings.length-1;showScreen('workspace');render()}
+function duplicateListing(){let copy=JSON.parse(JSON.stringify(cur()));copy.name+=' Copy';data.listings.push(copy);data.current=data.listings.length-1;render()}
+function deleteListing(){if(data.listings.length<2)return alert('Keep at least one listing.');if(confirm('Delete current listing?')){data.listings.splice(data.current,1);data.current=0;render()}}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));document.getElementById('pageTitle').textContent=document.querySelector(`.nav button[data-screen="${id}"]`).textContent.replace(/[🏠📄🎯🧪📈📚]/g,'').trim();renderDashboard();renderKanban();renderAnalytics()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active')});
+function saveLocal(){localStorage.setItem('lis764onev3',JSON.stringify(data));alert('Saved in this browser.')}function loadLocal(){let s=localStorage.getItem('lis764onev3');if(s){data=JSON.parse(s);data.listings=data.listings.map(sanitizeListing);render();alert('Loaded saved data.')}}function exportJSON(){download('764ONE_LIS_v3_Backup.json',JSON.stringify(data,null,2),'application/json')}function exportCSV(){let lines=['Listing,Health,Impressions,Clicks,CTR,Orders,Revenue,Open Issues'];data.listings.forEach(l=>lines.push([l.name,health(l),l.impressions,l.clicks,ctr(l).toFixed(2)+'%',l.orders,l.revenue,l.planner.filter(r=>r.status!=='Done').length].map(x=>`"${String(x).replaceAll('"','""')}"`).join(',')));download('764ONE_LIS_v3_Listings.csv',lines.join('\n'),'text/csv')}function exportWord(){let html='<html><meta charset="utf-8"><body><h1>764ONE Listing Intelligence Export</h1>'+data.listings.map(l=>`<h2>${l.name}</h2><p>Health: ${health(l)} | CTR: ${ctr(l).toFixed(2)}% | Orders: ${l.orders||0}</p><p>${l.summary||''}</p>`).join('')+'</body></html>';download('764ONE_LIS_v3_Report.doc',html,'application/msword')}function exportPDF(){html2pdf().set({margin:.35,filename:'764ONE_LIS_v3_Report.pdf',html2canvas:{scale:2},jsPDF:{unit:'in',format:'letter',orientation:'portrait'}}).from(document.querySelector('.main')).save()}function download(fn,content,type){let blob=new Blob([content],{type});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body>
+</html>
